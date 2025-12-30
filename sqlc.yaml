@@ -1,0 +1,12 @@
+version: "2"
+sql:
+  - schema: "db/migration"
+    queries: "db/query"
+    engine: "postgresql"
+    gen:
+      go:
+        package: "db"
+        out: "db/sqlc"   # This is where the magic code appears
+        emit_json_tags: true
+        emit_prepared_queries: false
+        emit_interface: true # This helps with unit testing later
